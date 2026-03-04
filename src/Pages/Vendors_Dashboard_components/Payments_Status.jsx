@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { jsPDF } from 'jspdf';
+import { API_BASE_URL } from '../../config/api';
 
 const AllCustomers = () => {
   const Navigate = useNavigate();
@@ -24,7 +25,7 @@ const AllCustomers = () => {
       const token = localStorage.getItem('token');
       if (!token) return Navigate('/login');
 
-      const response = await fetch('http://localhost:5000/api/vendor/payments', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/payments`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -51,7 +52,7 @@ const AllCustomers = () => {
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/vendor/payments/${subscriptionId}/mark-paid`, {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/payments/${subscriptionId}/mark-paid`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -362,3 +363,4 @@ const AllCustomers = () => {
 };
 
 export default AllCustomers;
+

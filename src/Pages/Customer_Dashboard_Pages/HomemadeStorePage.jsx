@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2, ShoppingBag, Store, PackageCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const HomemadeStorePage = () => {
   const navigate = useNavigate();
@@ -20,10 +21,10 @@ const HomemadeStorePage = () => {
       }
 
       const [itemsRes, ordersRes] = await Promise.all([
-        fetch('http://localhost:5000/api/customer/homemade-items', {
+        fetch(`${API_BASE_URL}/api/customer/homemade-items`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:5000/api/customer/homemade-orders', {
+        fetch(`${API_BASE_URL}/api/customer/homemade-orders`, {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
@@ -54,7 +55,7 @@ const HomemadeStorePage = () => {
       const token = localStorage.getItem('token');
       const quantity = Math.max(1, Number(quantities[itemId] || 1));
 
-      const response = await fetch('http://localhost:5000/api/customer/homemade-orders', {
+      const response = await fetch(`${API_BASE_URL}/api/customer/homemade-orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -199,3 +200,4 @@ const HomemadeStorePage = () => {
 };
 
 export default HomemadeStorePage;
+

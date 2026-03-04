@@ -5,6 +5,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const CustomerDashboard = () => {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ const CustomerDashboard = () => {
         const token = localStorage.getItem('token');
         if (!token) return navigate('/login');
 
-        const response = await fetch('http://localhost:5000/api/customer/dashboard', {
+        const response = await fetch(`${API_BASE_URL}/api/customer/dashboard`, {
           method: 'GET',
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -262,3 +263,4 @@ const QuickActionBtn = ({ icon, label, onClick, color, bg }) => (
 );
 
 export default CustomerDashboard;
+

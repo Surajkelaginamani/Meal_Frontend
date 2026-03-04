@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle, Clock, Package, Truck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const OrdersPage = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ const OrdersPage = () => {
           return;
         }
 
-        const response = await fetch('http://localhost:5000/api/customer/orders', {
+        const response = await fetch(`${API_BASE_URL}/api/customer/orders`, {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -199,3 +200,4 @@ const OrdersPage = () => {
 };
 
 export default OrdersPage;
+

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, MapPin, ChevronDown, Filter, Star, Package, Utensils } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const BrowseTiffinsPage = () => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const BrowseTiffinsPage = () => {
     const fetchVendors = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:5000/api/customer/vendors', {
+        const response = await fetch(`${API_BASE_URL}/api/customer/vendors`, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -205,3 +206,4 @@ const ServiceCard = ({ navigate, image, title, rating, ratingMeta, subtitle, des
 );
 
 export default BrowseTiffinsPage;
+

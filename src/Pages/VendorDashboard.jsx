@@ -5,6 +5,7 @@ import {
   CheckCircle, Loader, Settings, Store, ShoppingBag
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../config/api';
 
 const VendorDashboard = () => {
   const navigate = useNavigate(); 
@@ -40,11 +41,11 @@ const VendorDashboard = () => {
         return;
       }
 
-      const dashRes = await fetch('http://localhost:5000/api/vendor/dashboard', {
+      const dashRes = await fetch(`${API_BASE_URL}/api/vendor/dashboard`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
-      const deliveryRes = await fetch('http://localhost:5000/api/vendor/deliveries/today', {
+      const deliveryRes = await fetch(`${API_BASE_URL}/api/vendor/deliveries/today`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -74,7 +75,7 @@ const VendorDashboard = () => {
     try {
       setMarkingDeliveryId(actionKey);
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/vendor/deliveries/${subscriptionId}/mark-delivered`, {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/deliveries/${subscriptionId}/mark-delivered`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -105,7 +106,7 @@ const VendorDashboard = () => {
     try {
       setResettingDeliveries(true);
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/deliveries/reset', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/deliveries/reset`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

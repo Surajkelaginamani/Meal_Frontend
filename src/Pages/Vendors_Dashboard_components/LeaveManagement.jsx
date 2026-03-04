@@ -4,6 +4,7 @@ import {
   Trash2, Plus, Info, Loader2
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const LeaveManagement = () => {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ const LeaveManagement = () => {
   const fetchHolidays = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/holidays', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/holidays`, {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -64,7 +65,7 @@ const LeaveManagement = () => {
     setIsSubmitting(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/holidays', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/holidays`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -100,7 +101,7 @@ const LeaveManagement = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:5000/api/vendor/holidays/${holidayId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/holidays/${holidayId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -272,3 +273,4 @@ const LeaveManagement = () => {
 };
 
 export default LeaveManagement;
+

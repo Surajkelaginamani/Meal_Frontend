@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Check, X, MapPin, Calendar, Leaf, Drumstick, UserPlus, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const Students = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ const Students = () => {
   const fetchStudents = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/students', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/students`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -44,7 +45,7 @@ const Students = () => {
   const handleStatusUpdate = async (subscriptionId, newStatus) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/update-request', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/update-request`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

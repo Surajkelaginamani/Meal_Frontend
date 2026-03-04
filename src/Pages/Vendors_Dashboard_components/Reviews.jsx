@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Star, ThumbsUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const Reviews = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ const Reviews = () => {
     const fetchVendorReviews = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:5000/api/vendor/reviews', {
+        const response = await fetch(`${API_BASE_URL}/api/vendor/reviews`, {
           headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -132,3 +133,4 @@ const Reviews = () => {
 };
 
 export default Reviews;
+

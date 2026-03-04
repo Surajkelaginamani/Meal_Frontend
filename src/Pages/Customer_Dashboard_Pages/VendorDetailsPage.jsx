@@ -4,6 +4,7 @@ import {
   Utensils, Package, ShieldCheck, CheckCircle2
 } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom'; // Added useParams and useNavigate!
+import { API_BASE_URL } from '../../config/api';
 
 const VendorDetailsPage = () => {
   const { id } = useParams(); // Grabs the vendorId from the URL!
@@ -18,7 +19,7 @@ const VendorDetailsPage = () => {
     const fetchVendorDetails = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`http://localhost:5000/api/customer/vendors/${id}`, {
+        const response = await fetch(`${API_BASE_URL}/api/customer/vendors/${id}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -51,7 +52,7 @@ const VendorDetailsPage = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/customer/subscribe', {
+      const response = await fetch(`${API_BASE_URL}/api/customer/subscribe`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -4,6 +4,7 @@ import {
   LogOut, HelpCircle, Save 
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const ProfilePage = () => {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ const ProfilePage = () => {
         const token = localStorage.getItem('token');
         if (!token) return navigate('/login');
 
-        const response = await fetch('http://localhost:5000/api/customer/profile', {
+        const response = await fetch(`${API_BASE_URL}/api/customer/profile`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
@@ -73,7 +74,7 @@ const ProfilePage = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/customer/profile', {
+      const response = await fetch(`${API_BASE_URL}/api/customer/profile`, {
         method: 'PUT',
         headers: { 
           'Content-Type': 'application/json',

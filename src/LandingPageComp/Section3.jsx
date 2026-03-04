@@ -1,9 +1,11 @@
 import React from 'react'
-
+import { useNavigate } from 'react-router-dom';
 const Section3 = () => {
+  const navigate = useNavigate();
     const productCategories = [
     "Pickles", "Papad", "Snacks", "Spices", "Sweets"
   ];
+
   return (
    <div className="font-sans text-gray-900">
       
@@ -14,7 +16,7 @@ const Section3 = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black">
             Explore Homemade Products
           </h2>
-          
+            
           {/* Subtext */}
           <p className="text-gray-500 text-lg mb-10 max-w-2xl mx-auto">
             Discover authentic pickles, papad, snacks, and traditional products made with love by local vendors
@@ -103,7 +105,7 @@ const Section3 = () => {
           </div>
 
           {/* CTA Button */}
-          <button className="bg-[#EA580C] hover:bg-orange-700 text-white font-semibold py-3 px-8 rounded-lg text-lg transition-colors shadow-lg shadow-orange-200">
+          <button onClick={navigate("/vendor_form")} className="bg-[#EA580C] hover:bg-orange-700 text-white font-semibold py-3 px-8 rounded-lg text-lg transition-colors shadow-lg shadow-orange-200">
             Start Selling Today
           </button>
 

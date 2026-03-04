@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { jsPDF } from "jspdf";
+import { API_BASE_URL } from '../../config/api';
 
 const PaymentsPage = () => {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ const PaymentsPage = () => {
       const token = localStorage.getItem('token');
       if (!token) return navigate('/login');
 
-      const response = await fetch('http://localhost:5000/api/customer/payments', {
+      const response = await fetch(`${API_BASE_URL}/api/customer/payments`, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

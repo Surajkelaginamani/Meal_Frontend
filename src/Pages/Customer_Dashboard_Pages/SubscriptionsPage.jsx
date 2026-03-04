@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Pause, X, Clock, Hourglass, AlertCircle, RefreshCw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const SubscriptionsPage = () => {
   const navigate = useNavigate();
@@ -65,7 +66,7 @@ const SubscriptionsPage = () => {
           return;
         }
 
-        const response = await fetch('http://localhost:5000/api/customer/subscriptions', {
+        const response = await fetch(`${API_BASE_URL}/api/customer/subscriptions`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -259,3 +260,4 @@ const BenefitItem = ({ text }) => (
 );
 
 export default SubscriptionsPage;
+

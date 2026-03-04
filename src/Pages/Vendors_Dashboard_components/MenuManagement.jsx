@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, ChefHat, Megaphone, Calendar, Trash2, Edit2, Send, Save, Bell } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const MenuManagement = () => {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ const MenuManagement = () => {
     const fetchData = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:5000/api/vendor/communications', {
+        const response = await fetch(`${API_BASE_URL}/api/vendor/communications`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
@@ -55,7 +56,7 @@ const MenuManagement = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/update-menu', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/update-menu`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ weeklyMenu: updatedWeeklyMenu })
@@ -82,7 +83,7 @@ const MenuManagement = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/post-announcement', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/post-announcement`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
@@ -248,3 +249,4 @@ const MenuManagement = () => {
 };
 
 export default MenuManagement;
+

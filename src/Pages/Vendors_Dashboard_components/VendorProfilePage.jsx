@@ -4,6 +4,7 @@ import {
   IndianRupee, LogOut, Save, ArrowLeft, Loader2 
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../config/api';
 
 const VendorProfilePage = () => {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ const VendorProfilePage = () => {
         const token = localStorage.getItem('token');
         if (!token) return navigate('/login');
 
-        const response = await fetch('http://localhost:5000/api/vendor/profile', {
+        const response = await fetch(`${API_BASE_URL}/api/vendor/profile`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
@@ -64,7 +65,7 @@ const VendorProfilePage = () => {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5000/api/vendor/profile', {
+      const response = await fetch(`${API_BASE_URL}/api/vendor/profile`, {
         method: 'PUT',
         headers: { 
           'Content-Type': 'application/json',

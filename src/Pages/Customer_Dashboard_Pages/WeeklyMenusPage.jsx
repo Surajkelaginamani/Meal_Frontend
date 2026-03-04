@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChefHat, CalendarDays } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -14,7 +15,7 @@ const WeeklyMenusPage = () => {
     const fetchMenus = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:5000/api/customer/subscribed-weekly-menus', {
+        const response = await fetch(`${API_BASE_URL}/api/customer/subscribed-weekly-menus`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const data = await response.json();
@@ -99,3 +100,4 @@ const WeeklyMenusPage = () => {
 };
 
 export default WeeklyMenusPage;
+
